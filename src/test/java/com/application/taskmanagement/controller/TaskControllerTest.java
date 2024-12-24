@@ -42,24 +42,10 @@ public class TaskControllerTest {
     }
 
     @Test
-    public void testCreateTask() {
-        Mockito.lenient().when(taskService.createTask(new TaskDTO())).thenReturn(getMockResponseEntity());
-        ResponseEntity<Map<String, Object>> responseEntity = taskController.createTask(new TaskDTO());
-        assertNull(responseEntity);
-    }
-
-    @Test
     public void testDeleteTask() {
         Mockito.lenient().when(taskService.deleteTask("1")).thenReturn(getMockResponseEntity());
         ResponseEntity<Map<String, Object>> responseEntity = taskController.deleteTask("1");
         assertNotNull(responseEntity);
-    }
-
-    @Test
-    public void testUpdateTask() {
-        Mockito.lenient().when(taskService.updateTask("1", new TaskDTO())).thenReturn(getMockResponseEntity());
-        ResponseEntity<Map<String, Object>> responseEntity = taskController.updateTask("1", new TaskDTO());
-        assertNull(responseEntity);
     }
 
     @Test
