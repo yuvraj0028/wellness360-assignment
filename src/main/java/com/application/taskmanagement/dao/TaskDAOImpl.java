@@ -112,6 +112,9 @@ public class TaskDAOImpl implements TaskDAO{
      * @return {@code true} if the ID exists, otherwise {@code false}.
      */
     private boolean validateId(String id) {
+        if(id == null || id.trim().isEmpty()) {
+            throw new RuntimeException("Task id cannot be empty or null");
+        }
         return DB.tasks.containsKey(id);
     }
 
@@ -154,11 +157,10 @@ public class TaskDAOImpl implements TaskDAO{
         // validate due date format
         if (task.getDueDate() != null) {
             Date date = validateDate(task.getDueDate());
-            if(date.equals(taskToUpdate.getDueDate())) {
-                throw new RuntimeException("Date cannot be same");
+            if(!date.equals(taskToUpdate.getDueDate())) {
+                taskToUpdate.setDueDate(date);
+                isUpdated = true;
             }
-            taskToUpdate.setDueDate(date);
-            isUpdated = true;
         }
         if (task.getStatus() != null && !task.getStatus().equals(taskToUpdate.getStatus())) {
             taskToUpdate.setStatus(task.getStatus());
@@ -194,8 +196,10 @@ public class TaskDAOImpl implements TaskDAO{
     private Date validateDate(String newDate) {
         try {
             Date date = formatter.parse(newDate);
+            String currDateString = formatter.format(new Date());
+            Date currDate = formatter.parse(currDateString);
             // checking if date is in the past
-            if(date.before(new Date())) {
+            if(date.before(currDate)) {
                 throw new RuntimeException("Date cannot be in the past");
             }
             return date;
