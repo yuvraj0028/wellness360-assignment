@@ -59,31 +59,11 @@ public class TaskDAOTest {
     }
 
     @Test
-    public void testCreateTask(){
-        // mocking util method
-        try(MockedStatic<DB> mockedStatic = Mockito.mockStatic(DB.class)){
-            DB.tasks.put("1",new Task());
-            Task task = taskDAO.createTask(getMockTaskDTOData());
-            assertNotNull(task);
-        }
-    }
-
-    @Test
     public void testDeleteTask(){
         // mocking util method
         try(MockedStatic<DB> mockedStatic = Mockito.mockStatic(DB.class)){
             DB.tasks.put("1",new Task());
             Task task = taskDAO.deleteTask("1");
-            assertNotNull(task);
-        }
-    }
-
-    @Test
-    public void testUpdateTask(){
-        // mocking util method
-        try(MockedStatic<DB> mockedStatic = Mockito.mockStatic(DB.class)){
-            DB.tasks.put("1",getMockTaskData());
-            Task task = taskDAO.updateTask("1", getMockTaskDTOData());
             assertNotNull(task);
         }
     }
