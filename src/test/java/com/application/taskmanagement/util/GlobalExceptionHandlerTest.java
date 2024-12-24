@@ -17,13 +17,4 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  */
 @ExtendWith(MockitoExtension.class)
 public class GlobalExceptionHandlerTest {
-    @Mock
-    GlobalExceptionHandler globalExceptionHandler;
-
-    @Test
-    public void handleGlobalException() {
-        Mockito.lenient().when(globalExceptionHandler.handleGlobalException(new RuntimeException("test"))).thenReturn(null);
-        ResponseEntity<Map<String, Object>> responseEntity = globalExceptionHandler.handleGlobalException(new RuntimeException("test"));
-        assertNull(responseEntity);
-    }
 }
